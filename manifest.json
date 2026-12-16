@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_algorithm",
   "name": "数据与文本工具 (Data & Text Tools)",
-  "version": "0.53.0",
+  "version": "0.56.0",
   "group": "Algorithm",
   "group_icon": "🧮",
   "description": "提供文本查找替换、正则表达式、JSON 数据提取、列表与字典存取、随机数生成、常用计算、文件与文本 MD5/SHA256 校验和等工具",
@@ -18,13 +18,22 @@
         "index",
         "tuple",
         "数组",
-        "下标访问"
+        "下标访问",
+        "访问数组",
+        "获取元素",
+        "索引",
+        "下标",
+        "容器",
+        "access_array",
+        "get_item",
+        "array_index",
+        "container"
       ],
       "fields": [
         {
           "name": "value",
           "display_name": "目标数组",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "required": true,
           "group": "数组索引",
           "default_type": "string",
@@ -48,7 +57,17 @@
           "description": "下标索引"
         }
       ],
-      "output_type": "Mixed"
+      "output_type": "Mixed",
+      "aliases": [
+        "访问数组",
+        "訪問陣列",
+        "Access Array",
+        "Get Array Element",
+        "配列アクセス",
+        "배열 요소 가져오기",
+        "Array zugreifen",
+        "Accéder au tableau"
+      ]
     },
     {
       "tag": "AccessKey",
@@ -69,7 +88,7 @@
         {
           "name": "map",
           "display_name": "目标字典",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "required": true,
           "group": "字典查值",
           "default_type": "string",
@@ -80,7 +99,7 @@
         {
           "name": "key",
           "display_name": "键名称",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "required": true,
           "group": "字典查值",
           "default_type": "string",
@@ -89,7 +108,17 @@
           "description": "Key 字符串"
         }
       ],
-      "output_type": "Mixed"
+      "output_type": "Mixed",
+      "aliases": [
+        "读取字典键值",
+        "讀取字典鍵值",
+        "Access Key",
+        "Get Dictionary Value",
+        "キー値の取得",
+        "사전 키 값 읽기",
+        "Dictionary-Schlüssel lesen",
+        "Lire la clé du dictionnaire"
+      ]
     },
     {
       "tag": "ArraySize",
@@ -109,7 +138,7 @@
         {
           "name": "value",
           "display_name": "目标集合",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "required": true,
           "group": "集合计算",
           "default_type": "string",
@@ -118,7 +147,17 @@
           "description": "数组、元组或 JSON 数组"
         }
       ],
-      "output_type": "number"
+      "output_type": "number",
+      "aliases": [
+        "获取数组长度",
+        "獲取陣列長度",
+        "Array Size",
+        "Get Array Length",
+        "配列の長さ",
+        "배열 크기 구하기",
+        "Array-Länge abrufen",
+        "Taille du tableau"
+      ]
     },
     {
       "tag": "ArrayOperations",
@@ -135,13 +174,20 @@
         "slice",
         "push",
         "pop",
-        "集合运算"
+        "集合运算",
+        "数组运算",
+        "数组排序",
+        "数组去重",
+        "数组反转",
+        "数组切片",
+        "array_operations",
+        "filter"
       ],
       "fields": [
         {
           "name": "array",
           "display_name": "输入数组",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "required": true,
           "group": "集合操作",
           "default_type": "tuple",
@@ -153,9 +199,10 @@
           "name": "operation",
           "display_name": "操作指令",
           "intrinsic_type": "Enum",
+          "enum_type": "ArrayOperationAction",
           "required": true,
           "group": "集合操作",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "sort",
           "presets": [
             "sort",
@@ -173,7 +220,7 @@
         {
           "name": "param",
           "display_name": "操作参数",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "group": "指令参数",
           "default_type": "string",
           "default_value": "",
@@ -181,7 +228,17 @@
           "description": "额外参数 (如追加的值、切片范围 0,2 或待查找值)"
         }
       ],
-      "output_type": "Mixed"
+      "output_type": "Mixed",
+      "aliases": [
+        "高级数组与集合运算",
+        "高級陣列與集合運算",
+        "Array Operations",
+        "Array Processing",
+        "配列操作",
+        "배열 연산",
+        "Array Operationen",
+        "Opérations sur tableau"
+      ]
     },
     {
       "tag": "JsonQuery",
@@ -195,13 +252,20 @@
         "query",
         "path",
         "jsonpath",
-        "JSON提取"
+        "JSON提取",
+        "JSON查询",
+        "JSONPath",
+        "路径提取",
+        "属性抽取",
+        "JsonQuery",
+        "json_path",
+        "extract"
       ],
       "fields": [
         {
           "name": "json",
           "display_name": "输入 JSON",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "required": true,
           "group": "JSON 提取",
           "default_type": "string",
@@ -212,7 +276,7 @@
         {
           "name": "path",
           "display_name": "提取路径",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "required": true,
           "group": "JSON 提取",
           "default_type": "string",
@@ -224,7 +288,17 @@
           "description": "点分路径如 a.b[0].c"
         }
       ],
-      "output_type": "Mixed"
+      "output_type": "Mixed",
+      "aliases": [
+        "JSON 路径查询",
+        "JSON 路徑查詢",
+        "JSON Query",
+        "JSONPath Extract",
+        "JSONパス抽提",
+        "JSON 경로 쿼리",
+        "JSONPfad abfragen",
+        "Requête JSONPath"
+      ]
     },
     {
       "tag": "SubString",
@@ -237,13 +311,16 @@
         "string",
         "substring",
         "slice",
-        "截取文本"
+        "截取文本",
+        "substr",
+        "截取",
+        "子串"
       ],
       "fields": [
         {
           "name": "text",
           "display_name": "输入文本",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "required": true,
           "group": "截取文本",
           "default_type": "string",
@@ -281,7 +358,17 @@
           "description": "-1 表示截取至末尾"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "截取子字符串",
+        "截取子字串",
+        "Sub String",
+        "Substring Extract",
+        "部分文字列取得",
+        "부분 문자열 자르기",
+        "Teilstring abfragen",
+        "Extraire la sous-chaîne"
+      ]
     },
     {
       "tag": "SplitString",
@@ -293,13 +380,15 @@
         "algorithm",
         "string",
         "split",
-        "拆分文本"
+        "拆分文本",
+        "delimiter",
+        "分割字符串"
       ],
       "fields": [
         {
           "name": "text",
           "display_name": "输入文本",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "required": true,
           "group": "拆分文本",
           "default_type": "string",
@@ -310,7 +399,7 @@
         {
           "name": "delimiter",
           "display_name": "拆分分隔符",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "required": true,
           "group": "拆分文本",
           "default_type": "string",
@@ -324,7 +413,17 @@
           "description": "分隔符"
         }
       ],
-      "output_type": "Tuple"
+      "output_type": "Tuple",
+      "aliases": [
+        "分割字符串",
+        "分割字串",
+        "Split String",
+        "Divide Text",
+        "文字列分割",
+        "문자열 분할",
+        "String teilen",
+        "Diviser la chaîne"
+      ]
     },
     {
       "tag": "JoinString",
@@ -337,13 +436,15 @@
         "string",
         "join",
         "concat",
-        "拼接文本"
+        "拼接文本",
+        "拼接",
+        "连接字符串"
       ],
       "fields": [
         {
           "name": "array",
           "display_name": "字符串数组",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "required": true,
           "group": "连接文本",
           "default_type": "tuple",
@@ -354,7 +455,7 @@
         {
           "name": "delimiter",
           "display_name": "连接分隔符",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "group": "连接文本",
           "default_type": "string",
           "default_value": ",",
@@ -367,7 +468,17 @@
           "description": "分隔符"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "连接字符串",
+        "連接字串",
+        "Join String",
+        "Concatenate Array",
+        "文字列結合",
+        "문자열 결합",
+        "String verbinden",
+        "Joindre la chaîne"
+      ]
     },
     {
       "tag": "RegexProcess",
@@ -381,13 +492,15 @@
         "match",
         "extract",
         "replace",
-        "正则表达式"
+        "正则表达式",
+        "pattern",
+        "正则"
       ],
       "fields": [
         {
           "name": "text",
           "display_name": "输入文本",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "required": true,
           "group": "正则匹配",
           "default_type": "string",
@@ -398,7 +511,7 @@
         {
           "name": "pattern",
           "display_name": "正则模式",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "required": true,
           "group": "正则匹配",
           "default_type": "string",
@@ -414,9 +527,10 @@
           "name": "action_type",
           "display_name": "处理动作",
           "intrinsic_type": "Enum",
+          "enum_type": "RegexAction",
           "required": true,
           "group": "正则动作",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "extract",
           "presets": [
             "match",
@@ -429,11 +543,13 @@
         {
           "name": "replacement",
           "display_name": "替换文本",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "group": "正则动作",
           "visible_if": {
             "field": "action_type",
-            "one_of": ["replace"]
+            "one_of": [
+              "replace"
+            ]
           },
           "default_type": "string",
           "default_value": "",
@@ -441,7 +557,17 @@
           "description": "替换内容 (仅 replace 生效)"
         }
       ],
-      "output_type": "Mixed"
+      "output_type": "Mixed",
+      "aliases": [
+        "正则表达式提取与替换",
+        "正則表達式提取與替換",
+        "Regex Process",
+        "Regex Extract",
+        "正規表現処理",
+        "정규식 처리",
+        "Regulärer Ausdruck verarbeiten",
+        "Traitement par expression régulière"
+      ]
     },
     {
       "tag": "TextTransform",
@@ -457,13 +583,15 @@
         "upper",
         "base64",
         "url",
-        "文本转换"
+        "文本转换",
+        "transform",
+        "urlencode"
       ],
       "fields": [
         {
           "name": "text",
           "display_name": "输入文本",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "required": true,
           "group": "文本转换",
           "default_type": "string",
@@ -475,9 +603,10 @@
           "name": "operation",
           "display_name": "转换类型",
           "intrinsic_type": "Enum",
+          "enum_type": "TextTransformAction",
           "required": true,
           "group": "文本转换",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "trim",
           "presets": [
             "trim",
@@ -491,7 +620,17 @@
           "description": "转换规则"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "文本清洗与变换",
+        "文字清洗與轉換",
+        "Text Transform",
+        "String Formatting",
+        "テキスト変換",
+        "텍스트 변환",
+        "Text transformieren",
+        "Transformation de texte"
+      ]
     },
     {
       "tag": "RandomNumber",
@@ -504,13 +643,17 @@
         "random",
         "number",
         "range",
-        "随机数"
+        "随机数",
+        "生成随机数",
+        "RandomNumber",
+        "rand",
+        "rng"
       ],
       "fields": [
         {
           "name": "range",
           "display_name": "随机范围",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "required": true,
           "group": "随机范围",
           "default_type": "string",
@@ -523,7 +666,17 @@
           "description": "下限..上限"
         }
       ],
-      "output_type": "number"
+      "output_type": "number",
+      "aliases": [
+        "随机数生成",
+        "隨機數生成",
+        "Random Number",
+        "Generate Random Number",
+        "乱数生成",
+        "난수 생성",
+        "Zufallszahl generieren",
+        "Générer un nombre aléatoire"
+      ]
     },
     {
       "tag": "MathEval",
@@ -539,16 +692,22 @@
         "min",
         "max",
         "round",
-        "数学运算"
+        "数学运算",
+        "数值计算",
+        "数学函数",
+        "求和",
+        "平均值",
+        "MathEval"
       ],
       "fields": [
         {
           "name": "operation",
           "display_name": "运算指令",
           "intrinsic_type": "Enum",
+          "enum_type": "MathComputeOperator",
           "required": true,
           "group": "数学运算",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "sum",
           "presets": [
             "sum",
@@ -568,7 +727,7 @@
         {
           "name": "values",
           "display_name": "数值集合/首参数",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "required": true,
           "group": "运算数据",
           "default_type": "string",
@@ -590,7 +749,17 @@
           "description": "保留小数位数或次操作数"
         }
       ],
-      "output_type": "real"
+      "output_type": "real",
+      "aliases": [
+        "数理统计与数值计算",
+        "數理統計與數值計算",
+        "Math Evaluation",
+        "Math Operations",
+        "数学計算",
+        "수학 연산",
+        "Mathematische Berechnung",
+        "Calcul mathématique"
+      ]
     },
     {
       "tag": "DateTimeHelper",
@@ -604,16 +773,21 @@
         "time",
         "timestamp",
         "now",
-        "日期时间"
+        "日期时间",
+        "时间戳",
+        "格式化时间",
+        "date_time_helper",
+        "datetime"
       ],
       "fields": [
         {
           "name": "operation",
           "display_name": "操作指令",
           "intrinsic_type": "Enum",
+          "enum_type": "DateTimeActionType",
           "required": true,
           "group": "时间功能",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "now",
           "presets": [
             "now",
@@ -626,7 +800,7 @@
         {
           "name": "format_str",
           "display_name": "格式化规则",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "group": "格式与偏移",
           "default_type": "string",
           "default_value": "%Y-%m-%d %H:%M:%S",
@@ -653,7 +827,17 @@
           "description": "偏移量 (秒)"
         }
       ],
-      "output_type": "Mixed"
+      "output_type": "Mixed",
+      "aliases": [
+        "日期时间辅助",
+        "日期時間輔助",
+        "Date Time Helper",
+        "Timestamp Generator",
+        "日時ヘルパー",
+        "날짜 시간 도우미",
+        "Datum Zeit Helfer",
+        "Assistant date heure"
+      ]
     },
     {
       "tag": "RandomPoint",
@@ -667,13 +851,18 @@
         "point",
         "jitter",
         "humanize",
-        "随机坐标"
+        "随机坐标",
+        "点位抖动",
+        "点击偏移",
+        "防封偏移",
+        "RandomPoint",
+        "random_point"
       ],
       "fields": [
         {
           "name": "center",
           "display_name": "中心坐标 (X, Y)",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "required": true,
           "group": "随机坐标",
           "default_type": "string",
@@ -698,7 +887,17 @@
           "description": "抖动半径"
         }
       ],
-      "output_type": "Tuple"
+      "output_type": "Tuple",
+      "aliases": [
+        "随机点位抖动",
+        "隨機點位抖動",
+        "Random Point",
+        "Point Jitter",
+        "ランダム座標生成",
+        "랜덤 좌표 흔들기",
+        "Zufälliger Punkt",
+        "Point aléatoire"
+      ]
     },
     {
       "tag": "RectOperations",
@@ -712,13 +911,18 @@
         "geometry",
         "center",
         "contains",
-        "矩形计算"
+        "矩形计算",
+        "中心点",
+        "包含检测",
+        "相交",
+        "RectOperations",
+        "bbox"
       ],
       "fields": [
         {
           "name": "rect",
           "display_name": "目标矩形 (X, Y, W, H)",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "required": true,
           "group": "矩形计算",
           "default_type": "string",
@@ -732,9 +936,10 @@
           "name": "operation",
           "display_name": "操作指令",
           "intrinsic_type": "Enum",
+          "enum_type": "RectCalculateAction",
           "required": true,
           "group": "矩形计算",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "center",
           "presets": [
             "center",
@@ -748,7 +953,7 @@
         {
           "name": "param",
           "display_name": "运算参数",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "group": "运算参数",
           "default_type": "string",
           "default_value": "",
@@ -759,7 +964,17 @@
           "description": "点坐标 (PX, PY) 或偏移量 (DX, DY)"
         }
       ],
-      "output_type": "Mixed"
+      "output_type": "Mixed",
+      "aliases": [
+        "矩形区域与几何运算",
+        "矩形區域與幾何運算",
+        "Rect Operations",
+        "Bounding Box Geometry",
+        "矩形幾何計算",
+        "직사각형 영역 연산",
+        "Rechteck-Geometrie",
+        "Opérations sur rectangle"
+      ]
     },
     {
       "tag": "GridGenerator",
@@ -773,13 +988,17 @@
         "matrix",
         "points",
         "generator",
-        "网格生成"
+        "网格生成",
+        "网格坐标",
+        "点集生成",
+        "矩阵点",
+        "GridGenerator"
       ],
       "fields": [
         {
           "name": "start_point",
           "display_name": "起始左上角 (X, Y)",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "required": true,
           "group": "网格定义",
           "default_type": "string",
@@ -823,7 +1042,7 @@
         {
           "name": "step",
           "display_name": "间距步长 (DX, DY)",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "group": "网格定义",
           "default_type": "string",
           "default_value": "50, 50",
@@ -834,7 +1053,17 @@
           "description": "单元格间距"
         }
       ],
-      "output_type": "Tuple"
+      "output_type": "Tuple",
+      "aliases": [
+        "网格点坐标生成",
+        "網格點座標生成",
+        "Grid Generator",
+        "Point Grid Generator",
+        "グリッド点生成",
+        "그리드 좌표 생성",
+        "Gitter-Punkte generieren",
+        "Générateur de grille"
+      ]
     },
     {
       "tag": "HashDigest",
@@ -848,13 +1077,19 @@
         "md5",
         "sha256",
         "digest",
-        "哈希计算"
+        "哈希计算",
+        "哈希",
+        "摘要",
+        "MD5",
+        "SHA256",
+        "HashDigest",
+        "crypto"
       ],
       "fields": [
         {
           "name": "text",
           "display_name": "输入文本",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "required": true,
           "group": "哈希摘要",
           "default_type": "string",
@@ -866,9 +1101,10 @@
           "name": "algorithm",
           "display_name": "校验算法",
           "intrinsic_type": "Enum",
+          "enum_type": "HashAlgorithm",
           "required": true,
           "group": "哈希摘要",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "sha256",
           "presets": [
             "sha256",
@@ -877,7 +1113,17 @@
           "description": "校验方式"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "哈希摘要计算",
+        "哈希摘要計算",
+        "Hash Digest",
+        "Compute String Hash",
+        "ハッシュダイジェスト計算",
+        "해시 다이제스트 계산",
+        "Hash-Digest berechnen",
+        "Calcul de hachage"
+      ]
     },
     {
       "tag": "FileHash",
@@ -892,7 +1138,12 @@
         "md5",
         "sha256",
         "checksum",
-        "文件哈希"
+        "文件哈希",
+        "校验和",
+        "SHA256",
+        "MD5",
+        "文件指纹",
+        "digest"
       ],
       "fields": [
         {
@@ -910,9 +1161,10 @@
           "name": "algorithm",
           "display_name": "校验算法",
           "intrinsic_type": "Enum",
+          "enum_type": "HashAlgorithm",
           "required": true,
           "group": "文件校验",
-          "default_type": "string",
+          "default_type": "Enum",
           "default_value": "sha256",
           "presets": [
             "sha256",
@@ -921,7 +1173,17 @@
           "description": "校验方式"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "计算文件哈希",
+        "計算檔案哈希",
+        "File Hash",
+        "Compute File Checksum",
+        "ファイルハッシュ計算",
+        "파일 해시 계산",
+        "Datei-Hash berechnen",
+        "Calculer le hachage du fichier"
+      ]
     },
     {
       "tag": "CreateObject",
@@ -943,13 +1205,17 @@
         "DateTime",
         "Tuple",
         "创建对象",
-        "实体构造"
+        "实体构造",
+        "构造实体",
+        "对象工厂",
+        "create_object",
+        "factory"
       ],
       "fields": [
         {
           "name": "value",
           "display_name": "数据载荷/模板",
-          "intrinsic_type": "string",
+          "intrinsic_type": "String",
           "required": true,
           "group": "对象构造",
           "default_type": "string",
@@ -966,7 +1232,17 @@
           "description": "字面量、JSON 模板或构造表达式"
         }
       ],
-      "output_type": "Mixed"
+      "output_type": "Mixed",
+      "aliases": [
+        "创建对象",
+        "創建物件",
+        "Create Object",
+        "Instantiate Object",
+        "オブジェクト作成",
+        "객체 생성",
+        "Objekt erstellen",
+        "Créer un objet"
+      ]
     }
   ]
 }

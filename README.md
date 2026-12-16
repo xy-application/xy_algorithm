@@ -1,6 +1,6 @@
 # 🧮 官方核心数据算法与文本变换套件 (Data Algorithm & Text Transform Suite)
 
-[![Plugin Version](https://img.shields.io/badge/version-0.53.0-blue.svg)](manifest.json)
+[![Plugin Version](https://img.shields.io/badge/version-0.56.0-blue.svg)](manifest.json)
 [![Group](https://img.shields.io/badge/group-Algorithm-orange.svg)](#)
 [![Platform](https://img.shields.io/badge/platform-All-green.svg)](#)
 [![License](https://img.shields.io/badge/license-Freeware-brightgreen.svg)](#)
