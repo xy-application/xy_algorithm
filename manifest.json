@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_algorithm",
   "name": "数据与文本工具 (Data & Text Tools)",
-  "version": "0.56.0",
+  "version": "0.57.0",
   "group": "Algorithm",
   "group_icon": "🧮",
   "description": "提供文本查找替换、正则表达式、JSON 数据提取、列表与字典存取、随机数生成、常用计算、文件与文本 MD5/SHA256 校验和等工具",
